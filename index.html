@@ -55,6 +55,26 @@ footer { background: var(--paper); padding: 1.4rem 0 2rem; border-top: 1px solid
     .programs li { padding: .9rem 1rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.game-link { background: #edf4fb; color: #182b41; }
+.game-link:hover { background: #d8e8f8; }
+.gift-game { padding: 0 0 clamp(3.5rem, 8vw, 6rem); scroll-margin-top: 2rem; }
+.gift-game-heading { margin-bottom: .55rem; }
+.game-help { color: var(--muted); margin-bottom: 1rem; }
+.game-shell { max-width: 48rem; overflow: hidden; border: 1px solid #c6d7e7; border-radius: .85rem; }
+.game-hud { display: flex; justify-content: space-between; padding: .75rem 1rem; background: #edf4fb; font-weight: 700; font-variant-numeric: tabular-nums; }
+.game-stage { position: relative; isolation: isolate; width: 100%; height: clamp(17rem, 54vw, 23rem); overflow: hidden; touch-action: pan-y; user-select: none; background: radial-gradient(circle at 80% 19%, #f2f5f7 0 13px, #bfd4e75a 14px, transparent 29px), radial-gradient(circle at 18% 25%, #ffffff9e 0 1px, transparent 2px), radial-gradient(circle at 47% 13%, #ffffffa5 0 1px, transparent 2px), radial-gradient(circle at 68% 34%, #ffffff9e 0 1px, transparent 2px), radial-gradient(circle at 33% 49%, #ffffffa0 0 1px, transparent 2px), linear-gradient(#101e33, #2e4964 64%, #8fa9c0); }
+.game-stage[data-running] { touch-action: none; cursor: crosshair; }
+.game-stage:focus-visible { outline: 3px solid #eec879; outline-offset: -4px; }
+.game-stage::before, .game-stage::after { position: absolute; z-index: -1; content: ""; bottom: -2.5rem; width: 75%; height: 5rem; border-radius: 64% 80% 0 0; background: #d7e6f3; }
+.game-stage::before { left: -9%; }
+.game-stage::after { right: -12%; background: #f6faff; height: 4.5rem; }
+.game-basket { position: absolute; left: 0; bottom: 19px; width: 72px; height: 29px; border: 2px solid #5f3224; border-top: 5px solid #ffdb95; border-radius: 4px 4px 14px 14px; background: repeating-linear-gradient(0deg,#a56338 0 3px,#c7874e 4px 7px); pointer-events: none; }
+.game-gift { position: absolute; top: 0; left: 0; width: 27px; height: 25px; border-radius: 3px; border-top: 5px solid #ffffff55; background: var(--gift-color,#bf475d); box-shadow: 0 1px 3px #13213680; pointer-events: none; }
+.game-gift::before { content: ""; position: absolute; inset: -5px 10px 0; background: #ffe3a4; }
+.game-gift::after { content: ""; position: absolute; left: 8px; top: -9px; width: 11px; height: 6px; border: 2px solid #ffe3a4; border-radius: 4px 4px 0 0; }
+.game-panel { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: .75rem; padding: 1rem; background: #0c17278f; color: white; text-align: center; }
+.game-panel[hidden] { display: none; }
+.game-panel p { font-size: clamp(1.15rem, 3vw, 1.5rem); font-weight: 700; }
 </style>
 </head>
 <body>
@@ -65,6 +85,7 @@ footer { background: var(--paper); padding: 1.4rem 0 2rem; border-top: 1px solid
         <p class="lead">따뜻한 연말을 함께 즐기는 크리스마스 이브 행사</p>
         <div class="hero-actions">
             <a class="button" href="#apply">온라인 참가 신청</a>
+            <a class="button game-link" href="#gift-game">게임하기</a>
             <p class="countdown" id="countdown">행사 시작까지 계산 중…</p>
         </div>
     </div>
@@ -95,6 +116,26 @@ footer { background: var(--paper); padding: 1.4rem 0 2rem; border-top: 1px solid
             <a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLScnrma2yefBHwhPmIHoDCdEygHiRg86xrMFoUwO6KK-79mjzQ/viewform">신청서 열기</a>
         </div>
     </section>
+
+    <section class="gift-game" id="gift-game" aria-labelledby="gift-game-heading">
+        <div class="wrap">
+            <h2 class="gift-game-heading" id="gift-game-heading">30초 선물 받기</h2>
+            <p class="game-help" id="gift-game-help">바구니로 떨어지는 선물을 받아요. PC는 ← → 키, 모바일은 게임 화면을 손가락으로 움직이면 돼요.</p>
+            <div class="game-shell">
+                <div class="game-hud">
+                    <span>점수 <span id="game-score">0</span></span>
+                    <span>남은 시간 <span id="game-time">30</span>초</span>
+                </div>
+                <div class="game-stage" id="game-stage" tabindex="0" role="group" aria-label="선물 받기 게임 화면" aria-describedby="gift-game-help">
+                    <div id="game-basket" class="game-basket" aria-hidden="true"></div>
+                    <div id="game-panel" class="game-panel">
+                        <p id="game-result" role="status">30초 동안 선물을 모아 보세요</p>
+                        <button type="button" class="button" id="game-start">게임 시작</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 </main>
 <footer><div class="wrap">상공회의소 크리스마스 바자회 · 문의 <a href="tel:01012341234">010-1234-1234</a></div></footer>
 <script>
@@ -123,6 +164,156 @@ function updateCountdown() {
 
 updateCountdown();
 setInterval(updateCountdown, 1000);
+</script>
+<script>
+(() => {
+    const duration = 30_000;
+    const basketWidth = 72;
+    const giftWidth = 27;
+    const giftHeight = 25;
+    const colors = ['#bb4359', '#287e75', '#6c57a4'];
+    const stage = document.getElementById('game-stage');
+    const basket = document.getElementById('game-basket');
+    const panel = document.getElementById('game-panel');
+    const result = document.getElementById('game-result');
+    const button = document.getElementById('game-start');
+    const scoreText = document.getElementById('game-score');
+    const timeText = document.getElementById('game-time');
+    const keys = new Set();
+    const gifts = [];
+
+    let running = false;
+    let width = 0;
+    let height = 0;
+    let basketX = 0;
+    let score = 0;
+    let startedAt = 0;
+    let previousFrame = 0;
+    let nextGiftAt = 0;
+    let lastSeconds = 30;
+    let pointerId = null;
+
+    function moveBasket(x) {
+        basketX = Math.max(0, Math.min(width - basketWidth, x));
+        basket.style.transform = 'translateX(' + basketX + 'px)';
+    }
+
+    function resizeStage() {
+        const relativeCenter = width ? (basketX + basketWidth / 2) / width : 0.5;
+        width = stage.clientWidth;
+        height = stage.clientHeight;
+        moveBasket(width * relativeCenter - basketWidth / 2);
+    }
+
+    new ResizeObserver(resizeStage).observe(stage);
+    resizeStage();
+
+    function spawnGift(elapsed) {
+        const element = document.createElement('div');
+        element.className = 'game-gift';
+        element.style.setProperty('--gift-color', colors[Math.floor(Math.random() * colors.length)]);
+        element.setAttribute('aria-hidden', 'true');
+        const gift = { position: Math.random(), y: -giftHeight, speed: 140 + elapsed * 3.5 + Math.random() * 45, element };
+        stage.append(element);
+        gifts.push(gift);
+    }
+
+    function finish() {
+        running = false;
+        keys.clear();
+        pointerId = null;
+        timeText.textContent = '0';
+        delete stage.dataset.running;
+        gifts.splice(0).forEach(gift => gift.element.remove());
+        result.textContent = '선물 ' + score + '개를 모았어요!';
+        button.textContent = '다시 하기';
+        panel.hidden = false;
+        if (document.activeElement === stage) button.focus({ preventScroll: true });
+    }
+
+    function tick(now) {
+        const elapsed = Math.max(0, now - startedAt);
+        if (elapsed >= duration) {
+            finish();
+            return;
+        }
+        const secondsLeft = Math.ceil((duration - elapsed) / 1000);
+        if (secondsLeft !== lastSeconds) {
+            lastSeconds = secondsLeft;
+            timeText.textContent = String(secondsLeft);
+        }
+        const step = Math.min(Math.max(0, now - previousFrame) / 1000, 0.05);
+        previousFrame = now;
+        moveBasket(basketX + (Number(keys.has('ArrowRight')) - Number(keys.has('ArrowLeft'))) * 430 * step);
+
+        if (now >= nextGiftAt) {
+            spawnGift(elapsed / 1000);
+            nextGiftAt = now + 860 - elapsed * 0.014;
+        }
+
+        const rim = height - basket.offsetHeight - 19;
+        for (let i = gifts.length - 1; i >= 0; i--) {
+            const gift = gifts[i];
+            const x = gift.position * (width - giftWidth);
+            const previousBottom = gift.y + giftHeight;
+            gift.y += gift.speed * step;
+            const hit = previousBottom <= rim && gift.y + giftHeight >= rim
+                && x + giftWidth > basketX && x < basketX + basketWidth;
+            if (hit || gift.y > height) {
+                gift.element.remove();
+                gifts.splice(i, 1);
+                if (hit) scoreText.textContent = String(++score);
+            } else {
+                gift.element.style.transform = 'translate(' + x + 'px,' + gift.y + 'px)';
+            }
+        }
+        requestAnimationFrame(tick);
+    }
+
+    button.addEventListener('click', () => {
+        if (running) return;
+        score = 0;
+        lastSeconds = 30;
+        scoreText.textContent = '0';
+        timeText.textContent = '30';
+        moveBasket((width - basketWidth) / 2);
+        running = true;
+        stage.dataset.running = '';
+        panel.hidden = true;
+        stage.focus({ preventScroll: true });
+        startedAt = performance.now();
+        previousFrame = startedAt;
+        nextGiftAt = startedAt + 250;
+        requestAnimationFrame(tick);
+    });
+
+    stage.addEventListener('keydown', event => {
+        if (!running || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
+        event.preventDefault();
+        keys.add(event.key);
+    });
+    stage.addEventListener('keyup', event => keys.delete(event.key));
+    stage.addEventListener('blur', () => keys.clear());
+
+    function moveFromPointer(event) {
+        moveBasket(event.clientX - stage.getBoundingClientRect().left - basketWidth / 2);
+    }
+    stage.addEventListener('pointerdown', event => {
+        if (!running || pointerId !== null || event.button !== 0) return;
+        stage.focus({ preventScroll: true });
+        pointerId = event.pointerId;
+        stage.setPointerCapture(pointerId);
+        moveFromPointer(event);
+    });
+    stage.addEventListener('pointermove', event => {
+        if (running && event.pointerId === pointerId) moveFromPointer(event);
+    });
+    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+        stage.addEventListener(type, event => {
+            if (event.pointerId === pointerId) pointerId = null;
+        });
+    }
+})();
 </script>
 </body>
 </html>
