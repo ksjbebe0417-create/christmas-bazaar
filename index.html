@@ -168,6 +168,7 @@ setInterval(updateCountdown, 1000);
 <script>
 (() => {
     const duration = 30_000;
+    const bestScoreKey = 'christmas-bazaar:gift-game:best-score';
     const basketWidth = 72;
     const giftWidth = 27;
     const giftHeight = 25;
@@ -187,6 +188,7 @@ setInterval(updateCountdown, 1000);
     let height = 0;
     let basketX = 0;
     let score = 0;
+    let bestScore = readBestScore();
     let startedAt = 0;
     let previousFrame = 0;
     let nextGiftAt = 0;
@@ -218,14 +220,37 @@ setInterval(updateCountdown, 1000);
         gifts.push(gift);
     }
 
+
+    function readBestScore() {
+        try {
+            const stored = Number(window.localStorage.getItem(bestScoreKey));
+            return Number.isSafeInteger(stored) && stored > 0 ? stored : 0;
+        } catch {
+            return 0;
+        }
+    }
+
+    function saveBestScore() {
+        const stored = readBestScore();
+        bestScore = Math.max(bestScore, stored, score);
+        if (bestScore > stored) {
+            try {
+                window.localStorage.setItem(bestScoreKey, String(bestScore));
+            } catch {
+                // Keep the session best when browser storage is unavailable.
+            }
+        }
+    }
+
     function finish() {
+        saveBestScore();
         running = false;
         keys.clear();
         pointerId = null;
         timeText.textContent = '0';
         delete stage.dataset.running;
         gifts.splice(0).forEach(gift => gift.element.remove());
-        result.textContent = '선물 ' + score + '개를 모았어요!';
+        result.textContent = '이번 점수 ' + score + '점 · 최고 점수 ' + bestScore + '점';
         button.textContent = '다시 하기';
         panel.hidden = false;
         if (document.activeElement === stage) button.focus({ preventScroll: true });
