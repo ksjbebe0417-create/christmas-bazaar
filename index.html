@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1826">
+<title>상공회의소 크리스마스 바자회</title>
+<style>
+:root { color-scheme: light; --ink: #14253a; --muted: #445972; --accent: #7a2e3d; --paper: #fbfcff; }
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--ink); background: var(--paper); font: 16px/1.65 "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; word-break: keep-all; }
+h1, h2, h3, p, dl, dd { margin: 0; }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid #b75b6e; outline-offset: 5px; }
+.wrap { width: min(100% - 3rem, 66rem); margin-inline: auto; }
+.hero { position: relative; isolation: isolate; overflow: hidden; color: #f7faff; background: #0d1826; }
+.hero::before { position: absolute; z-index: -2; inset: 0; content: ""; background: url("https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=1800&q=85") center 42% / cover; filter: grayscale(.72) saturate(.55); }
+.hero::after { position: absolute; z-index: -1; inset: 0; content: ""; background: linear-gradient(90deg, #0a1422f5, #0d1928b8 51%, #13233850 100%), linear-gradient(0deg, #182b41, transparent 52%); }
+.hero-inner { padding: clamp(5rem, 11vw, 9rem) 0 clamp(4.5rem, 10vw, 8rem); }
+.host { color: #cfdaeb; margin-bottom: .75rem; font-size: .875rem; letter-spacing: .14em; }
+h1 { max-width: 13ch; font-size: clamp(2.6rem, 7.4vw, 5.1rem); line-height: 1.1; letter-spacing: -.08em; }
+.lead { color: #e3eaf4; margin-top: 1.4rem; max-width: 30rem; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.4rem; margin-top: 2rem; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: .65rem 1.2rem; border-radius: .45rem; background: var(--accent); color: white; font-weight: 700; text-decoration: none; }
+.button:hover { background: #942f45; }
+.countdown { font-size: .9rem; color: #e3eaf4; font-variant-numeric: tabular-nums; }
+.winter { position: relative; isolation: isolate; background: linear-gradient(#182b41 0%, #3d5871 21%, #b7cadc 48%, #e4edf6 72%, #f8faff 100%); padding: 0 0 clamp(4rem, 9vw, 8rem); }
+.winter::after { position: absolute; z-index: -1; inset: auto 0 -1px; height: clamp(3rem, 11vw, 9rem); content: ""; background: #fbfcff; border-radius: 52% 70% 0 0 / 69% 91% 0 0; }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); border-block: 1px solid #ffffff38; color: #f8faff; }
+.facts > div { padding: 1.1rem clamp(.8rem, 2.5vw, 1.65rem); }
+.facts > div + div { border-left: 1px solid #ffffff38; }
+.facts dt { color: #d6e2f2; font-size: .8rem; }
+.facts dd { font-size: clamp(.95rem, 2.2vw, 1.18rem); font-weight: 700; }
+.program-section { margin-top: clamp(3.3rem, 7vw, 6rem); }
+h2 { font-size: clamp(1.6rem, 4.5vw, 2.4rem); line-height: 1.2; letter-spacing: -.07em; }
+.program-section h2 { color: #fff; margin-bottom: 1rem; text-shadow: 0 1px 12px #172740; }
+.programs { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: .85rem; padding: 0; margin: 0; }
+.programs li { padding: 1.25rem; border: 1px solid #dce7f1; border-radius: .75rem; background: #f8fbff; }
+.programs h3 { font-size: 1.1rem; letter-spacing: -.05em; }
+.programs p, .details, .apply-intro, footer { color: var(--muted); }
+.programs p { font-size: .9rem; }
+.details { margin-top: 1.35rem; padding: 1.05rem 1.25rem; color: #273d56; background: #edf4fb; border-radius: .6rem; }
+.apply { background: var(--paper); padding: .8rem 0 4.5rem; scroll-margin-top: 2rem; }
+.apply-intro { margin-top: .65rem; }
+.apply .button { margin-top: 1.2rem; }
+footer { background: var(--paper); padding: 1.4rem 0 2rem; border-top: 1px solid #e0e7ef; font-size: .9rem; }
+@media (max-width: 41rem) {
+    .wrap { width: calc(100% - 2rem); }
+    .hero-actions { align-items: flex-start; flex-direction: column; }
+    .hero::after { background: linear-gradient(90deg, #0a1422f5, #0d192891), linear-gradient(0deg, #182b41, transparent 70%); }
+    .facts { grid-template-columns: 1fr 1fr; }
+    .facts > div:last-child { grid-column: 1 / -1; border: 0; border-top: 1px solid #ffffff38; }
+    .programs { grid-template-columns: 1fr; gap: .55rem; }
+    .programs li { padding: .9rem 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="hero">
+    <div class="wrap hero-inner">
+        <p class="host">상공회의소</p>
+        <h1>크리스마스<br>바자회</h1>
+        <p class="lead">따뜻한 연말을 함께 즐기는 크리스마스 이브 행사</p>
+        <div class="hero-actions">
+            <a class="button" href="#apply">온라인 참가 신청</a>
+            <p class="countdown" id="countdown">행사 시작까지 계산 중…</p>
+        </div>
+    </div>
+</header>
+<main>
+    <div class="winter">
+        <div class="wrap">
+            <dl class="facts" aria-label="행사 정보">
+                <div><dt>일시</dt><dd><time datetime="2026-12-24T19:00:00+09:00">12월 24일 목요일</time><br>19:00–23:00</dd></div>
+                <div><dt>장소</dt><dd>상공회의소</dd></div>
+                <div><dt>참가비</dt><dd>누구나 무료</dd></div>
+            </dl>
+            <section class="program-section" aria-labelledby="program-heading">
+                <h2 id="program-heading">프로그램</h2>
+                <ul class="programs">
+                    <li><h3>리센느 공연</h3><p>특별 축하 공연</p></li>
+                    <li><h3>룰렛 게임</h3><p>누구나 참여 가능</p></li>
+                    <li><h3>경품 이벤트</h3><p>다양한 선물 증정</p></li>
+                </ul>
+                <p class="details">상공회의소에서 여는 크리스마스 이브 행사입니다. 공연과 게임, 경품 이벤트를 무료로 즐길 수 있습니다.</p>
+            </section>
+        </div>
+    </div>
+    <section class="apply" id="apply" aria-labelledby="apply-heading">
+        <div class="wrap">
+            <h2 id="apply-heading">온라인 참가 신청</h2>
+            <p class="apply-intro">Google Forms에서 참가 신청서를 작성해 주세요.</p>
+            <a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLScnrma2yefBHwhPmIHoDCdEygHiRg86xrMFoUwO6KK-79mjzQ/viewform">신청서 열기</a>
+        </div>
+    </section>
+</main>
+<footer><div class="wrap">상공회의소 크리스마스 바자회 · 문의 <a href="tel:01012341234">010-1234-1234</a></div></footer>
+<script>
+const countdown = document.getElementById('countdown');
+const startsAt = new Date('2026-12-24T19:00:00+09:00').getTime();
+const endsAt = new Date('2026-12-24T23:00:00+09:00').getTime();
+
+function updateCountdown() {
+    const now = Date.now();
+    if (now >= endsAt) {
+        countdown.textContent = '행사가 종료되었습니다.';
+        return;
+    }
+    if (now >= startsAt) {
+        countdown.textContent = '🎉 행사가 진행 중입니다!';
+        return;
+    }
+
+    const remaining = Math.ceil((startsAt - now) / 1000);
+    const days = Math.floor(remaining / 86400);
+    const hours = Math.floor(remaining / 3600) % 24;
+    const minutes = Math.floor(remaining / 60) % 60;
+    const seconds = remaining % 60;
+    countdown.textContent = '행사 시작까지 ' + days + '일 ' + hours + '시간 ' + minutes + '분 ' + seconds + '초';
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
+</body>
+</html>
