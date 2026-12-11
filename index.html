@@ -73,7 +73,8 @@ footer { background: var(--paper); padding: 1.4rem 0 2rem; border-top: 1px solid
 .game-gift::before { content: ""; position: absolute; inset: -5px 10px 0; background: #ffe3a4; }
 .game-gift::after { content: ""; position: absolute; left: 8px; top: -9px; width: 11px; height: 6px; border: 2px solid #ffe3a4; border-radius: 4px 4px 0 0; }
 .game-panel { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: .75rem; padding: 1rem; background: #0c17278f; color: white; text-align: center; }
-.game-panel[hidden] { display: none; }
+.game-panel[hidden], .game-record[hidden] { display: none; }
+.game-panel .game-record { margin: 0 0 .5rem; color: #ffe3a4; }
 .game-panel p { font-size: clamp(1.15rem, 3vw, 1.5rem); font-weight: 700; }
 </style>
 </head>
@@ -124,12 +125,16 @@ footer { background: var(--paper); padding: 1.4rem 0 2rem; border-top: 1px solid
             <div class="game-shell">
                 <div class="game-hud">
                     <span>점수 <span id="game-score">0</span></span>
+                    <span>최고 점수 <span id="game-best-score">0</span></span>
                     <span>남은 시간 <span id="game-time">30</span>초</span>
                 </div>
                 <div class="game-stage" id="game-stage" tabindex="0" role="group" aria-label="선물 받기 게임 화면" aria-describedby="gift-game-help">
                     <div id="game-basket" class="game-basket" aria-hidden="true"></div>
                     <div id="game-panel" class="game-panel">
-                        <p id="game-result" role="status">30초 동안 선물을 모아 보세요</p>
+                        <div role="status">
+                            <p id="game-record" class="game-record" hidden>신기록!</p>
+                            <p id="game-result">30초 동안 선물을 모아 보세요</p>
+                        </div>
                         <button type="button" class="button" id="game-start">게임 시작</button>
                     </div>
                 </div>
@@ -180,6 +185,8 @@ setInterval(updateCountdown, 1000);
     const button = document.getElementById('game-start');
     const scoreText = document.getElementById('game-score');
     const timeText = document.getElementById('game-time');
+    const bestScoreText = document.getElementById('game-best-score');
+    const record = document.getElementById('game-record');
     const keys = new Set();
     const gifts = [];
 
@@ -189,6 +196,7 @@ setInterval(updateCountdown, 1000);
     let basketX = 0;
     let score = 0;
     let bestScore = readBestScore();
+    bestScoreText.textContent = String(bestScore);
     let startedAt = 0;
     let previousFrame = 0;
     let nextGiftAt = 0;
@@ -232,7 +240,8 @@ setInterval(updateCountdown, 1000);
 
     function saveBestScore() {
         const stored = readBestScore();
-        bestScore = Math.max(bestScore, stored, score);
+        const previousBest = Math.max(bestScore, stored);
+        bestScore = Math.max(previousBest, score);
         if (bestScore > stored) {
             try {
                 window.localStorage.setItem(bestScoreKey, String(bestScore));
@@ -240,10 +249,12 @@ setInterval(updateCountdown, 1000);
                 // Keep the session best when browser storage is unavailable.
             }
         }
+        return score > previousBest;
     }
 
     function finish() {
-        saveBestScore();
+        record.hidden = !saveBestScore();
+        bestScoreText.textContent = String(bestScore);
         running = false;
         keys.clear();
         pointerId = null;
@@ -298,6 +309,7 @@ setInterval(updateCountdown, 1000);
     button.addEventListener('click', () => {
         if (running) return;
         score = 0;
+        record.hidden = true;
         lastSeconds = 30;
         scoreText.textContent = '0';
         timeText.textContent = '30';
